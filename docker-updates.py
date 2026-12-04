@@ -2,6 +2,7 @@
 """Review staged Docker image updates and recreate selected containers safely."""
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -141,10 +142,12 @@ def compose_command(item):
     # Portainer's generated stack.env is not loaded implicitly by Compose.
     stack_env = workdir / "stack.env"
     if stack_env.is_file():
-        project_env = workdir / ".env"
-        if project_env.is_file():
-            command += ["--env-file", str(project_env)]
-        command += ["--env-file", str(stack_env)]
+        env_files = [path for path in (workdir / ".env", stack_env) if path.is_file()]
+        for path in env_files:
+            command += ["--env-file", str(path)]
+        if any(not os.access(path, os.R_OK) for path in env_files):
+            # Keep the protected environment files readable only by their owner.
+            command.insert(0, "sudo")
     for name in files:
         command += ["-f", str(name)]
     return command
@@ -171,6 +174,8 @@ def update(item):
         except ValueError as error:
             print(f"Overgeslagen: {error}.")
             return False
+        if command[0] == "sudo":
+            print("Compose heeft sudo nodig om het beschermde omgevingsbestand te lezen.")
         command += ["up", "-d", "--no-deps", "--no-build", "--pull", "never", item["service"]]
     print("Actie: " + " ".join(command))
     try:
