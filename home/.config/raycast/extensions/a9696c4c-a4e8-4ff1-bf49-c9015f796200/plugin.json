@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "linear",
+  "description": "Create, search and update Linear issues, browse projects, cycles, documents and custom views, and see Linear notifications in the menu bar.",
+  "author": {
+    "name": "thomaslombart"
+  },
+  "license": "MIT"
+}

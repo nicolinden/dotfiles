@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "docker",
+  "description": "Manage Docker containers, images and Compose projects: start, stop, restart, inspect, create and remove containers on Mac and Windows.",
+  "author": {
+    "name": "priithaamer"
+  },
+  "license": "MIT"
+}

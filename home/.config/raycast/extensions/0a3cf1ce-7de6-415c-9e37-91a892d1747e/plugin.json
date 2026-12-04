@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "homeassistant",
+  "description": "Control Home Assistant lights, switches, covers, climate, media players, scenes and scripts, chat with Assist, and show entities in the menu bar.",
+  "author": {
+    "name": "tonka3000"
+  },
+  "license": "MIT",
+  "version": "1.2.4"
+}

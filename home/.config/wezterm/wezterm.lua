@@ -6,6 +6,10 @@ local config = wezterm.config_builder()
 config:set_strict_mode(true)
 
 -- This is where you actually apply your config choices
+if wezterm.target_triple:find("apple-darwin", 1, true) then
+	-- Homebrew installs font casks in the user's font directory.
+	config.font_dirs = { wezterm.home_dir .. "/Library/Fonts" }
+end
 config.font = wezterm.font("MesloLGS Nerd Font Mono")
 config.font_size = 16.0
 

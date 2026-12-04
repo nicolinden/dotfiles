@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatgpt",
+  "description": "Ask ChatGPT and OpenAI models questions, chat in conversations, ask about images, summarize websites and YouTube videos, and run custom AI commands.",
+  "author": {
+    "name": "abielzulio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "chat",
+    "gpt",
+    "openai",
+    "vision"
+  ]
+}

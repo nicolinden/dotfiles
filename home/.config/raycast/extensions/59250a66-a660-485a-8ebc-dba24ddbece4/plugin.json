@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-chrome-profiles",
+  "description": "Switch between Google Chrome profiles, browse each profile's bookmarks, open new tabs and move the current tab to another profile.",
+  "author": {
+    "name": "frouo"
+  },
+  "license": "MIT"
+}

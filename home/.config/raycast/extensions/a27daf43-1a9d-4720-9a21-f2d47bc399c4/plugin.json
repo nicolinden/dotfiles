@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tailscale",
+  "description": "Manage Tailscale: list tailnet devices and copy IPs or MagicDNS names, connect or disconnect, switch accounts and exit nodes, and run netcheck.",
+  "author": {
+    "name": "samlinville"
+  },
+  "license": "MIT"
+}
