@@ -138,6 +138,13 @@ def compose_command(item):
         raise ValueError("Compose-bestand ontbreekt; open deze stack in Portainer")
     command = ["docker", "compose", "--project-directory", str(workdir),
                "-p", item["project"]]
+    # Portainer's generated stack.env is not loaded implicitly by Compose.
+    stack_env = workdir / "stack.env"
+    if stack_env.is_file():
+        project_env = workdir / ".env"
+        if project_env.is_file():
+            command += ["--env-file", str(project_env)]
+        command += ["--env-file", str(stack_env)]
     for name in files:
         command += ["-f", str(name)]
     return command
